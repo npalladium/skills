@@ -6,7 +6,7 @@ Loose guidelines for blog posts and essays. Break any rule rather than write som
 
 - First person. Say "I" not "we" (unless genuinely plural).
 - Contractions are fine. Write as if addressing a literate friend — not a professor, not a crowd.
-- Consistent tone within a piece. Don't swing between formal and casual without reason.
+- Consistent tone within a piece. Don't swing between formal and casual without reason. Personal framing can support direct advice; check for an unsupported expansion of authority, not imperatives alone.
 - Classic style: writing is *showing*, not arguing or performing. You've noticed something; orient the reader's gaze so they see it too.
 - Conceal the effort. Don't apologize, narrate your struggle, or confess uncertainty about your enterprise.
 
@@ -15,15 +15,15 @@ Loose guidelines for blog posts and essays. Break any rule rather than write som
 - Short default. One idea per sentence. If a sentence needs a semicolon, consider splitting it.
 - Vary length for rhythm — a short sentence after a long one creates emphasis.
 - Active voice unless passive is genuinely clearer. "The server dropped the connection" not "the connection was dropped." Use passive deliberately to control what the reader attends to, not out of habit.
-- Right-branching. Main clause first, modifiers trail behind. Don't front-load qualifiers before the verb — the reader has to hold too much in memory.
+- Right-branching by default. Main clause first, modifiers trail behind; avoid making the reader hold excessive context before the verb. In instructions, put applicability conditions and warnings before the actions they govern.
 - Keep subject near verb, verb near object. Long parenthetical insertions between them are the most common source of hard-to-read sentences.
 - State what something IS, not what it ISN'T. Negation takes longer to process. Use it only when the negation is the point.
 
 ## Paragraphs
 
-- Lead with the point. Bury it and the reader may never find it. (Topic, then comment.)
+- Lead with the point by default. Preserve delayed revelation when the buildup earns it.
 - Given, then new. Start each sentence with what the reader already knows, then introduce new information. This chains sentences together.
-- Cap at 4–5 sentences. If longer, it probably contains two ideas.
+- Prefer compact paragraphs. Beyond 4–5 sentences, check for competing ideas or reader burden; length alone isn't a reason to split.
 - Each paragraph earns the next. If the reader could skip one without losing the thread, cut it.
 
 ## Word choice
@@ -31,7 +31,7 @@ Loose guidelines for blog posts and essays. Break any rule rather than write som
 - Concrete over abstract. "Latency dropped from 200ms to 40ms" not "performance improved significantly."
 - Prefer the short, plain word. "Before" not "prior to." "Use" not "utilize." "To" not "in order to."
 - Cut filler. "It's worth noting that" → delete. "Basically" → delete. "It is important to note" → delete.
-- No hedging without purpose. "Might", "perhaps", "seems like" — commit or qualify with evidence.
+- No hedging without purpose. "Might", "perhaps", "seems like"—commit or qualify with evidence. Preserve warranted uncertainty; never strengthen a causal or factual claim merely for force.
 - Kill zombie nouns. Nominalizations (-tion, -ment, -ance) drain life from prose and hide the actor. "We affirmed" not "we effected an affirmation." Convert back to verbs.
 - Jargon: use when your audience shares it, define on first use when they don't. Beware of chunking — experts compress concepts into single terms the reader hasn't built yet. Unpack them.
 - Don't editorialize with adjectives. Don't tell the reader something is "interesting" or "controversial" — show it through evidence.
@@ -40,7 +40,7 @@ Loose guidelines for blog posts and essays. Break any rule rather than write som
 
 ## Structure
 
-- Information as a DAG. Concepts before they're needed. No forward references to undefined terms.
+- Introduce dependencies before the reader needs them. Preserve purposeful suspense or delayed explanation that doesn't prevent understanding.
 - Headings are promises. Every section delivers what the heading claims.
 - Openings earn attention. No throat-clearing ("In this post, I will discuss..."). No metadiscourse about the document itself.
 - Closings land. No trailing off. End when you're done.
@@ -49,9 +49,9 @@ Loose guidelines for blog posts and essays. Break any rule rather than write som
 
 ## Code in prose
 
-- Surrounding text matches what the code does. If the code changes, update the prose.
+- Flag code/prose disagreements. Establish whether the prose is a normative contract, current description, or historical account before deciding which side needs correction; don't assume the implementation is authoritative.
 - State prerequisites. What does the reader need installed/configured?
-- Runnable examples. If the reader pastes it, it works.
+- Runnable examples. Check that the reader has enough information to reproduce the result. Distinguish examples actually run from those only inspected.
 
 ## The curse of knowledge
 
