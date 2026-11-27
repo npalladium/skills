@@ -4,12 +4,34 @@ Use relevant checks when designing, preparing changes, or reviewing code. Automa
 
 | Change | Checklist |
 | --- | --- |
+| Behavior, performance, or simplification | Behavior and simplicity |
 | Extracting a function or method | Function extraction |
 | Branches or loops | Control flow; Loops |
 | Errors or input boundaries | Defensiveness |
 | Primitive data or variables | Primitive data types; General considerations in using data |
 | Mutable state, multi-step changes, or retries | Stateful operations |
 | Language or runtime semantics | Language-specific checks |
+
+## Behavior and simplicity
+
+Establish expected input sizes, concurrency, deployment topology, and performance requirements. State unresolved assumptions.
+
+### Correctness, safety, and performance
+
+- [ ] **Correctness:** Are edge cases handled—empty input, zero, last item, rounding, and time zones? Do callers and return contracts agree? Is the same domain rule applied consistently?
+- [ ] **Security:** Are input validation and authorization enforced at the appropriate boundaries? Are injection defenses, randomness, and secret handling appropriate to the required guarantees?
+- [ ] **Data integrity:** Can swallowed errors, write ordering, partial failure, or missing transaction boundaries lose data or leave invalid state?
+- [ ] **Scale:** At the expected load, are check-then-write races, work repeated by every process, unbounded collections, per-item queries, and quadratic work addressed? Does shared state have coordination beyond a single process?
+- [ ] **Tests:** Do planned or existing tests catch plausible failures in consequential branches, parsers, financial calculations, security decisions, and data writes? Prioritize useful failure detection over coverage percentages.
+- [ ] **Speed:** Do cost estimates or measurements support the expected latency, throughput, and resource requirements? Distinguish estimates from measured results. Address material slowdowns; treat small hot-path improvements as suggestions unless those requirements make them significant.
+
+### Simplification
+
+- [ ] **Delete:** Can dead code, unused options, flags and configuration, or speculative features be omitted or removed? Before declaring existing code unused, check dynamic references and supported external consumers as well as direct callers.
+- [ ] **Reuse:** Can helpers implementing the same operation or rule share a canonical implementation? Identify its location; do not consolidate different concepts merely because their code looks similar.
+- [ ] **Standard library / platform:** Can suitable built-in capabilities replace custom code or a dependency while preserving required semantics? Fewer lines alone does not justify reimplementing a dependency.
+- [ ] **Merge:** Can near-copies of the same knowledge that must change together be consolidated?
+- [ ] **Split:** Are unrelated responsibilities separated? Extract by responsibility or meaningful abstraction, not line count; do not create helpers merely to shorten a function.
 
 ## Function extraction
 
