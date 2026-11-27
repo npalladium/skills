@@ -1,6 +1,6 @@
 # Checklists
 
-Review-only checklists for construction-level code, primarily drawn from McConnell, _Code Complete_, 2nd ed., with additional checks for stateful operations. Use after implementation or while reviewing a diff, function, or method; select only relevant sections. `SKILL.md` guides design decisions; this file catches construction concerns before merging. Run the repository's formatter, linter, compiler, and static analysis first; these checklists cover concerns those tools cannot decide.
+Use relevant checks when designing, preparing changes, or reviewing code. Automate what tools can check; use these for the rest.
 
 | Change | Checklist |
 | --- | --- |
@@ -13,7 +13,7 @@ Review-only checklists for construction-level code, primarily drawn from McConne
 
 ## Function extraction
 
-*Source: ch. 7.* Use when deciding whether to extract code into a function or method, or verifying that an existing one earns its place. A function or method should serve at least one of these:
+Use when deciding whether to extract code into a function or method, or verifying that an existing one earns its place. A function or method should serve at least one of these:
 
 - Reduce complexity—hide deep nesting or a complicated algorithm.
 - Introduce an intermediate, understandable abstraction.
@@ -33,7 +33,7 @@ Review-only checklists for construction-level code, primarily drawn from McConne
 
 ## Control flow
 
-*Source: ch. 19.* For any function or method with non-trivial control flow.
+For any function or method with non-trivial control flow.
 
 - Are boolean values tested implicitly, not compared explicitly to `true`/`false`?
 - Are expressions simplified by adding new boolean variables, functions, or decision tables?
@@ -44,7 +44,7 @@ Review-only checklists for construction-level code, primarily drawn from McConne
 
 ## Loops
 
-*Source: ch. 16.* For any function or method containing loops.
+For any function or method containing loops.
 
 - Is `while` used instead of `for` where flexibility was needed?
 - Was the loop created from the inside out?
@@ -66,7 +66,7 @@ Review-only checklists for construction-level code, primarily drawn from McConne
 
 ## Defensiveness
 
-*Source: ch. 8.* For a function, method, class, or subsystem before merging or releasing.
+For a function, method, class, or subsystem before merging or releasing.
 
 **General:**
 - Does the function or method protect itself from bad input data?
@@ -93,7 +93,7 @@ Use for code that owns mutable state, changes it in multiple steps, or may retry
 
 ## Primitive data types
 
-*Source: ch. 12.* For any function or method that manipulates primitive data.
+For any function or method that manipulates primitive data.
 
 **Numbers:**
 - Does the code avoid magic numbers?
@@ -127,7 +127,7 @@ Use for code that owns mutable state, changes it in multiple steps, or may retry
 
 ## General considerations in using data
 
-*Source: ch. 10.* For variable hygiene in a function, method, or class.
+For variable hygiene in a function, method, or class.
 
 **Initialization:**
 - Does each function or method check input parameters for validity?
@@ -151,27 +151,19 @@ Apply every matching group.
 
 ### Exception-based languages (Java, Python, Ruby, C#, etc.)
 
-*Source: ch. 8.*
-
 - Are exceptions handled or translated where recovery or context is available?
 - Do exceptions match the API's abstraction and carry safe diagnostic context?
 - Are ignored exceptions explicitly justified?
 
 ### Explicit result/error languages (C, Go, Rust, etc.)
 
-*Source: ch. 8.*
-
 - Is each error or result handled, propagated, or explicitly discarded?
 
 ### Identity/value equality languages (Java, Python, JavaScript, etc.)
 
-*Source: ch. 19.*
-
 - Does each comparison use the intended identity or value semantics?
 
 ### C-style imperative loop languages (C, C++, Java, C#, etc.)
-
-*Source: ch. 16.*
 
 - Are intentional infinite loops idiomatic rather than fake-bounded?
 - Does each `for` header contain only iteration control, without body mutation of its variable?
