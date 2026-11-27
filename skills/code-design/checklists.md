@@ -69,14 +69,10 @@ For any function or method with non-trivial control flow.
 For any function or method containing loops.
 
 - Is `while` used instead of `for` where flexibility was needed?
-- Was the loop created from the inside out?
 - Is the loop entered only from the top?
 - Is initialization placed directly before the loop?
 - Is housekeeping grouped at the start or end of the loop?
 - Does the loop perform only one function?
-- Is the loop short enough to view at once?
-- Is the loop nested no more than three levels deep?
-- Has a long loop body been extracted into a function or method?
 - Is a long loop especially clear?
 - Is the loop index an ordinal or enum, never floating-point?
 - Does the loop index have a meaningful name?
@@ -144,7 +140,7 @@ For any function or method that manipulates primitive data.
 - Is subscript order correct in multidimensional arrays, with the right index variable in each nested loop?
 
 **Custom types:**
-- Is a custom type used for each kind of data that might change?
+- Do domain-specific types clarify meaning or enforce invariants that primitives would lose?
 - Are type names oriented to real-world entities rather than redefining predefined types?
 
 ## General considerations in using data
