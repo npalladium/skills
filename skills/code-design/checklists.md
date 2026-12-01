@@ -18,10 +18,10 @@ Establish expected input sizes, concurrency, deployment topology, and performanc
 
 ### Correctness, safety, and performance
 
-- [ ] **Correctness:** Are edge cases handled—empty input, zero, last item, rounding, and time zones? Do callers and return contracts agree? Is the same domain rule applied consistently?
+- [ ] **Correctness:** Are edge cases handled—empty input, zero, last item, rounding, and time zones? Do callers and return contracts agree? Is the same domain rule applied consistently? Do equivalent overloads and alternate access paths preserve the same validation and failure guarantees, with intentional differences explicit?
 - [ ] **Security:** Are input validation and authorization enforced at the appropriate boundaries? Are injection defenses, randomness, and secret handling appropriate to the required guarantees?
 - [ ] **Data integrity:** Can swallowed errors, write ordering, partial failure, or missing transaction boundaries lose data or leave invalid state?
-- [ ] **Scale:** At the expected load, are check-then-write races, work repeated by every process, unbounded collections, per-item queries, and quadratic work addressed? Does shared state have coordination beyond a single process?
+- [ ] **Scale:** At the expected load, are check-then-write races, work repeated by every process, unbounded collections, per-item queries, and quadratic work addressed? Does shared state have coordination beyond a single process? When input arrives in chunks, does processing each new chunk rescan everything received so far? That can turn a linear operation into quadratic work.
 - [ ] **Tests:** Do planned or existing tests catch plausible failures in consequential branches, parsers, financial calculations, security decisions, and data writes? Prioritize useful failure detection over coverage percentages.
 - [ ] **Speed:** Do cost estimates or measurements support the expected latency, throughput, and resource requirements? Distinguish estimates from measured results. Address material slowdowns; treat small hot-path improvements as suggestions unless those requirements make them significant.
 

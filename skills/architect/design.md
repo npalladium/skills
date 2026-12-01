@@ -6,6 +6,7 @@ Judge design by how cheaply you can change your mind. Cite relevant named princi
 - **The deletion test.** Delete the module mentally. Complexity vanishes → pass-through. Reappears across N callers → earning its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. Wanting to test *past* the interface → wrong module shape.
 - **Design for evolution.** Prefer additive changes for published, persisted, or independently deployed contracts; preserve supported consumers through explicit migration and retirement. For internal interfaces whose callers migrate together, rename, change parameters or results, and remove obsolete entry points as one coordinated change.
+- **Check why a borrowed design was built that way.** Don't copy features or extra layers needed only for problems your design does not have.
 - **Triangle of Separation**—(1) Single level of abstraction, (2) Push conditionals to edges, (3) Separate branching from doing. Convergence → natural seam. All three violated → needs splitting.
 - **Layered framework.** High-level interfaces optimised for productivity; low-level interfaces designed for power and expressiveness. If only one layer exists, ask which caller is underserved.
 - **Layering**—horizontal system layers, distinct from *Layered framework* above (that's interface tiers inside one module; this is the system-wide stack).
@@ -43,3 +44,5 @@ Use this template for "review this" / "is this a good abstraction" requests.
 ```
 
 Keep findings specific. Not "this module is too shallow" but: "Shallow—the interface is six methods, the implementation is six methods each delegating one-to-one to a database call. By the deletion test, complexity wouldn't reappear at callers; they'd call the database directly with the same surface area."
+
+**Make required changes verifiable.** Explain the violated requirement or guarantee and what observable evidence would resolve the finding. Distinguish required changes from preferences.

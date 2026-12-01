@@ -15,5 +15,6 @@ This file records source attribution; load it only when sources or provenance ma
 
 - [Karl Wiegers and Joy Beatty, *Software Requirements*, 3rd ed.](https://www.microsoftpressstore.com/store/software-requirements-9780735679665)—`requirements.md`: detail calibration (ch. 11) and vision-and-scope sections (ch. 5); `diagrams.md`: diagram selection (ch. 12), adapted for current notations.
 - [Steve McConnell, *Code Complete*, 2nd ed.](https://www.microsoftpressstore.com/store/code-complete-9780735619678)—`architecture-review.md` (ch. 3) and `module-review.md` (ch. 5).
+- CPP Alliance, [*How to Design Precise Technical Interfaces*](https://github.com/cppalliance/tools-public/blob/2bde04238aa37fce677ceb49733b3d61774f6310/how-to/how-to-klemens.md)—Claude-generated synthesis of Klemens's design advice, published under CC0-1.0. Selectively adapted in `design.md` for reassessing borrowed design choices (rules 25–28) and verifiable review requirements with explicit reasoning (rules 50–51).
 
 Named patterns, checklists, and interpretations in the skill are selective adaptations; use them as decision aids, not mandatory frameworks.

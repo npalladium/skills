@@ -151,6 +151,7 @@ Naming is lossy compression: you squeeze precise behavior into imprecise languag
 ### Intent
 
 - ⭐ **Name by intent**—what a thing *is* or does, ideally *why* it's done, never *how*. `filename` not `file`; match a count's name to what it counts—`MAX_ATTEMPTS` and `MAX_RETRIES` differ by one.
+- **Respect established semantic contracts.** Use familiar terminology according to its meaning in the relevant ecosystem. Names must not imply ownership, lifetime, mutation, or ordering guarantees the type does not provide.
 - ⭐ **Use the domain's ubiquitous language.** One agreed term per concept, used identically in code, schema, UI, docs, and conversation—mirror the word domain experts actually say. No programmer-coined synonyms or aliases (if the business says "policy," don't model it as `agreement`); when the domain term shifts, rename everywhere.
 - **A good name has clear boundaries**—you can say what it *excludes*. Stress-test edges: is a draft a `post`? a soft-deleted one? "What if there's more than one?"
 
