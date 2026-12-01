@@ -37,12 +37,13 @@ Loose guidelines for blog posts and essays. Break any rule rather than write som
 - Don't editorialize with adjectives. Don't tell the reader something is "interesting" or "controversial" — show it through evidence.
 - Refuse euphemisms. Call things what they are.
 - If you use a metaphor, maintain it. Mixed metaphors clash in the reader's imagery. Dead metaphors ("field of study") are fine.
+- If readers must decode an invented label or metaphor to understand the conclusion, explain it or state the conclusion directly. Repeating the label does not explain it.
 
 ## Structure
 
 - Introduce dependencies before the reader needs them. Preserve purposeful suspense or delayed explanation that doesn't prevent understanding.
 - Headings are promises. Every section delivers what the heading claims.
-- Openings earn attention. No throat-clearing ("In this post, I will discuss..."). No metadiscourse about the document itself.
+- Openings earn attention. Cut announcements that merely repeat a heading, caption, or the next sentence. Keep signposting that helps readers follow the argument.
 - Closings land. No trailing off. End when you're done.
 - Use connectives. Err on the side of too many (but, however, because, therefore) over too few. They tell the reader how the current sentence relates to the previous one.
 - Read aloud. If it sounds stiff, rewrite. If it sounds slangy, dial back.

@@ -43,7 +43,7 @@ Apply selectively — focus on high-impact issues, not line edits.
 - **Hedging.** Does uncertainty match the evidence? Cut evasive padding, not warranted qualification; never strengthen certainty or causality merely for force.
 - **Ungrounded abstraction.** "Improves performance" — by how much? For whom?
 - **Unwarranted jargon.** Terms the audience may not share. Define or simplify.
-- **Passive hiding the actor.** "Mistakes were made" — by whom?
+- **Hidden actor.** Is it clear who makes a decision or performs an action? Active wording can also conceal responsibility by making an abstraction appear to choose. Keep ordinary expressions such as "the evidence supports" or "the standard requires".
 
 ### 5. Technical checks
 
@@ -83,6 +83,7 @@ Read `references/style-guide.md` in this skill's directory for the author's pref
 ## Constraints
 
 - Don't rewrite unless explicitly asked; suggestions must preserve the author's meaning, voice, and technical semantics.
+- When revising, preserve direct quotations unless their alteration is explicitly authorized. Keep citations attached to the claims they support. After cuts or moves, reread the surrounding paragraphs for broken transitions or references.
 - Don't praise generically or use praise to cushion criticism; identify what works and should survive revision.
 - Don't nitpick grammar/spelling unless it causes ambiguity or the user requests copyediting.
 - Don't invent facts, sources, verification, or unsupported criticism. Before sending, check quotations, ordering claims, and alleged omissions against the whole supplied text and context. Drop speculative concerns and questions already resolved there.
