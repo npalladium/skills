@@ -29,7 +29,7 @@ When writing a requirement, spec, or design doc, calibrate how much detail to co
 - Precedents exist to follow.
 - A package solution supplies the behavior.
 
-**The calibration test:** if a developer can think of several acceptable ways to satisfy a requirement and you'd be content with any of them, the detail level is right. If only one implementation would satisfy you, you've under-specified; if every plausible implementation would be wrong, you've over-specified.
+**The calibration test:** specify enough to reject incorrect behaviour without excluding acceptable implementations.
 
 ## Vision-and-scope document sections
 

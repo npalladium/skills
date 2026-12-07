@@ -1,6 +1,6 @@
 # Vocabulary
 
-Every architectural claim should land in one of these terms. Each entry says what the term means here, and—for the often-confused ones—what its avoided substitutes should mean instead, so they're available when the topic genuinely calls for them.
+Each entry says what the term means here, and—for the often-confused ones—what its avoided substitutes should mean instead, so they're available when the topic genuinely calls for them.
 
 **Module**—Anything with an interface and an implementation. Scale-agnostic on purpose: a function, class, package, or tier-spanning slice are all modules.
 - *service* → reserve for a process running over a network (an HTTP service, a systemd service). A class isn't a "service" just because it does work.
@@ -44,7 +44,7 @@ Use connascence to make coupling discussions specific and measurable rather than
 
 ## Relationships
 
-A **Module** has exactly one **Interface**. An **Interface** promises **Invariants** the **Implementation** must preserve. **Depth** is a property of a **Module**, measured against its **Interface**. A **Seam** is where the **Interface** lives. An **Adapter** sits at a **Seam** and satisfies the **Interface**. **Depth** produces **Leverage** for callers and **Locality** for maintainers.
+A **Module** has an **Interface**. An **Interface** promises **Invariants** the **Implementation** must preserve. **Depth** is a property of a **Module**, measured against its **Interface**. A **Seam** is where the **Interface** lives. An **Adapter** sits at a **Seam** and satisfies the **Interface**. **Depth** produces **Leverage** for callers and **Locality** for maintainers.
 
 ## Named patterns
 

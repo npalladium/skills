@@ -9,7 +9,7 @@ Read only the files needed for the request:
 
 | Need | Load |
 |------|------|
-| Review design quality or decide where a seam belongs | [design.md](design.md) |
+| Review module design or decide where a seam belongs | [design.md](design.md) |
 | Write an architecture README, ADR, or Design Doc | Relevant template in [documentation.md](documentation.md) |
 | Define domain meaning or consequential physical choices | [semantic-model.md](semantic-model.md) |
 | Specify fault assumptions and recovery guarantees | [fault-model.md](fault-model.md) |
@@ -17,7 +17,7 @@ Read only the files needed for the request:
 | Define architecture terms, distinguish reserved meanings, or compare named patterns | Relevant entries in [vocabulary.md](vocabulary.md) |
 | Calibrate requirement detail or frame vision and scope | [requirements.md](requirements.md) |
 | Choose a diagram | [diagrams.md](diagrams.md) |
-| Review an architecture document before construction | [architecture-review.md](architecture-review.md) |
+| Review system architecture or an architecture document | [architecture-review.md](architecture-review.md) |
 | Review class/module design before construction | [module-review.md](module-review.md) |
 
 Load only relevant files or sections, not every guide or source credits.

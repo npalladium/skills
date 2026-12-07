@@ -1,13 +1,13 @@
-# Design Analysis
+# Module Design Analysis
 
 Judge design by how cheaply you can change your mind. Cite relevant named principles in findings and recommendations.
 
 - **Judge depth at the interface, not by implementation size.** A deep module can be internally composed of small parts; that internal structure (internal seams) isn't part of the interface and doesn't make it shallow.
 - **The deletion test.** Delete the module mentally. Complexity vanishes → pass-through. Reappears across N callers → earning its keep.
-- **The interface is the test surface.** Callers and tests cross the same seam. Wanting to test *past* the interface → wrong module shape.
+- **The interface is the test surface.** Callers and tests cross the same seam. Tests reaching past it are a reason to investigate, not proof of a design defect.
 - **Design for evolution.** Prefer additive changes for published, persisted, or independently deployed contracts; preserve supported consumers through explicit migration and retirement. For internal interfaces whose callers migrate together, rename, change parameters or results, and remove obsolete entry points as one coordinated change.
 - **Check why a borrowed design was built that way.** Don't copy features or extra layers needed only for problems your design does not have.
-- **Triangle of Separation**—(1) Single level of abstraction, (2) Push conditionals to edges, (3) Separate branching from doing. Convergence → natural seam. All three violated → needs splitting.
+- **Triangle of Separation**—(1) Single level of abstraction, (2) Push conditionals to edges, (3) Separate branching from doing. Convergence → natural seam. All three violated → investigate whether splitting would solve a concrete problem.
 - **Layered framework.** High-level interfaces optimised for productivity; low-level interfaces designed for power and expressiveness. If only one layer exists, ask which caller is underserved.
 - **Layering**—horizontal system layers, distinct from *Layered framework* above (that's interface tiers inside one module; this is the system-wide stack).
   - *Value*—each layer uses the one below and the lower is unaware of the higher; isolating domain logic from UI, persistence, and messaging (DDD's UI/Application/Domain/Infrastructure) lets the model evolve independently and keeps layers substitutable.
@@ -26,12 +26,12 @@ Named patterns and their decision rules are in `vocabulary.md`; load it when a p
 4. **Lifecycle context.** What stage is this system in? A product validating market fit may deliberately choose shallow, ugly-but-fast modules. A long-lived library must invest in deep interfaces. Don't recommend restructuring without considering lifecycle.
 5. **Deletion test.** If the module vanished, where does the complexity go? "Nowhere, pass-through" is a finding. "Across N callers" is a finding—name N if you can.
 6. **Count adapters for substitution.** Require multiple existing or imminent adapters before introducing a substitution interface, and identify what genuinely varies. Judge single-implementation module extraction by depth, invariant ownership, and test surface—not adapter count.
-7. **Test surface.** What do the tests cross? If they reach past the interface—touching internals, mocking transitive dependencies, asserting on private state—the seam is wrong or the interface is too narrow.
+7. **Test surface.** What do the tests cross? If they reach past the interface—touching internals, mocking transitive dependencies, asserting on private state—investigate test coupling before changing the seam or interface. Broaden the interface only for a concrete caller need.
 8. **Pit of success.** Do callers naturally fall into correct usage? If misuse is easy or common, that's a finding—the interface shape is wrong regardless of depth.
 
 ## Output: Inline Review
 
-Use this template for "review this" / "is this a good abstraction" requests.
+Use this template for module-design and abstraction reviews.
 
 ```
 ## [Module name]

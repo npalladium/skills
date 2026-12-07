@@ -1,10 +1,6 @@
-# Pre-construction Architecture Review
+# Architecture Review
 
-Use when reviewing an architecture document before construction. Apply questions relevant to the system; do not invent unnecessary structure to satisfy a checklist.
-
-## Architecture review
-
-Use before construction starts when reviewing an architecture document.
+Use when reviewing system architecture or an architecture document. Apply questions relevant to the system; do not invent unnecessary structure to satisfy a checklist.
 
 **Specific architectural elements:**
 - Is the overall program organization clear, with an architectural overview and justification?
