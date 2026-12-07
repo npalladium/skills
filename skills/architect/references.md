@@ -18,3 +18,14 @@ This file records source attribution; load it only when sources or provenance ma
 - CPP Alliance, [*How to Design Precise Technical Interfaces*](https://github.com/cppalliance/tools-public/blob/2bde04238aa37fce677ceb49733b3d61774f6310/how-to/how-to-klemens.md)—Claude-generated synthesis of Klemens's design advice, published under CC0-1.0. Selectively adapted in `design.md` for reassessing borrowed design choices (rules 25–28) and verifiable review requirements with explicit reasoning (rules 50–51).
 
 Named patterns, checklists, and interpretations in the skill are selective adaptations; use them as decision aids, not mandatory frameworks.
+
+## Fault models
+
+- [Arnon Rotem-Gal-Oz, *Fallacies of Distributed Computing Explained*](https://arnon.me/wp-content/uploads/Files/fallacies.pdf)—background for network assumptions, not a complete fault specification.
+- [Alquraan et al., *An Analysis of Network-Partitioning Failures in Cloud Systems*, OSDI '18](https://www.usenix.org/conference/osdi18/presentation/alquraan)—partition failures, design flaws, and fault-injection testing.
+- [Bairavasundaram et al., *An Analysis of Data Corruption in the Storage Stack*, FAST '08](https://www.usenix.org/legacy/events/fast08/tech/full_papers/bairavasundaram/bairavasundaram_html/main.html)—silent corruption, torn/lost/misdirected writes, and correlated corruption.
+- [Zheng et al., *Understanding the Robustness of SSDs under Power Fault*, FAST '13](https://www.usenix.org/conference/fast13/technical-sessions/presentation/zheng)—observed corruption, partial writes, ordering/durability violations, and device failure under power loss.
+- [Han et al., *An In-Depth Study of Correlated Failures in Production SSD-Based Data Centers*, FAST '21](https://www.usenix.org/conference/fast21/presentation/han)—correlated device failures within nodes and racks.
+- [Ganesan et al., *Redundancy Does Not Imply Fault Tolerance*, FAST '17](https://www.usenix.org/conference/fast17/technical-sessions/presentation/ganesan)—redundancy alone does not establish recovery from filesystem faults.
+
+These studies motivate fault classes; their observed rates are not estimates for current products. The model checklists and requirement classification incorporate user-supplied guidance.

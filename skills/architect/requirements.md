@@ -1,6 +1,14 @@
 # Requirements Calibration
 
-Use when calibrating specification detail or writing a vision-and-scope document. Load only the relevant section.
+Use when classifying requirements, calibrating specification detail, or writing a vision-and-scope document. Load only the relevant section.
+
+## Requirement classification
+
+- **Required:** must, must not, or required under a stated condition.
+- **Permitted:** allowed, not promised; record only when ambiguity matters.
+- **Out of scope:** do not build support for it; not necessarily prohibited.
+
+State conditional triggers explicitly. Permission alone does not justify engineering effort.
 
 ## Detail level per requirement
 

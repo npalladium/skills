@@ -76,6 +76,8 @@ Use when the user asks to design a system or feature *before* building it—dist
 
 Three layers, each a branch of possibilities; designing is choosing among them. Lay out the choices made, the notable ones rejected, and why.
 
+Include semantic, threat, fault, and physical models where relevant. Keep them inline unless substantial or shared; link existing models rather than repeating them.
+
 ```markdown
 # [System / Feature Name]
 
@@ -83,10 +85,11 @@ Three layers, each a branch of possibilities; designing is choosing among them. 
 [Statement, goals, non-goals, and requirements—functional and non-functional.]
 
 ## Functional specification
-[Precisely how the system behaves from the outside, independent of internals.]
+[Precisely how the system behaves from the outside, independent of internals.
+Include the relevant semantic model.]
 
 ## Technical specification
-[The internals—modules, interfaces, seams, data model—in vocabulary terms.
+[The internals—modules, interfaces, seams, and relevant fault, threat, and physical models—in vocabulary terms.
 Cite principles for the non-obvious choices; note alternatives rejected.]
 ```
 

@@ -17,7 +17,7 @@ Every architectural claim should land in one of these terms. Each entry says wha
 - Interfaces that use domain vocabulary rather than invented abstractions are deeper—callers learn the domain once and can predict behavior system-wide.
 
 **Seam**—A place where you can alter behaviour without editing in that place. The *location* at which a module's interface lives.
-- *boundary* → reserve for DDD's bounded context (a domain-modeling concept, distinct from where an interface sits).
+- Do not use *boundary* as a synonym for *seam*. Specify the kind: *trust boundary*, *transaction boundary*, or *persistence boundary*. Use *bounded context* for the DDD concept.
 
 **Adapter**—A concrete thing that satisfies an interface at a seam. Describes *role* (what slot it fills), not substance (what's inside).
 
@@ -70,4 +70,4 @@ Reach for these by name; each lands in the core terms above.
 
 - **Depth as ratio of implementation-lines to interface-lines**: rewards padding the implementation. Use depth-as-leverage.
 - **"Interface" as the TypeScript `interface` keyword or a class's public methods**: too narrow. Interface here includes every fact a caller must know.
-- **"Boundary"** as a synonym for seam or interface: keep it for DDD's bounded context.
+- **"Boundary"** as a synonym for seam or interface: name the kind of boundary instead.

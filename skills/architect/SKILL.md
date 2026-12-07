@@ -11,6 +11,9 @@ Read only the files needed for the request:
 |------|------|
 | Review design quality or decide where a seam belongs | [design.md](design.md) |
 | Write an architecture README, ADR, or Design Doc | Relevant template in [documentation.md](documentation.md) |
+| Define domain meaning or consequential physical choices | [semantic-model.md](semantic-model.md) |
+| Specify fault assumptions and recovery guarantees | [fault-model.md](fault-model.md) |
+| Specify threats and security guarantees | [threat-model.md](threat-model.md) |
 | Define architecture terms, distinguish reserved meanings, or compare named patterns | Relevant entries in [vocabulary.md](vocabulary.md) |
 | Calibrate requirement detail or frame vision and scope | [requirements.md](requirements.md) |
 | Choose a diagram | [diagrams.md](diagrams.md) |
