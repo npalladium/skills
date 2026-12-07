@@ -19,6 +19,10 @@ This file records source attribution; load it only when sources or provenance ma
 
 Named patterns, checklists, and interpretations in the skill are selective adaptations; use them as decision aids, not mandatory frameworks.
 
+## Semantic modeling
+
+- [William Kent, *Data and Reality*, author's excerpts](https://bkent.net/Doc/darxrp.htm)—purpose-dependent models, differing viewpoints, limits of representation, and separating domain meaning from tool constraints. These inform the opening guidelines in `semantic-model.md`; the operational checklist is separate synthesis.
+
 ## Fault models
 
 - [Arnon Rotem-Gal-Oz, *Fallacies of Distributed Computing Explained*](https://arnon.me/wp-content/uploads/Files/fallacies.pdf)—background for network assumptions, not a complete fault specification.

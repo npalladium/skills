@@ -46,7 +46,7 @@ For reviewing existing code against construction-level checklists (function or m
   - Ship toggleable production diagnostics, not dev-only logging.
   - Make test failures diagnosable without a rerun.
   - Write error messages for the reader—minimize cognitive load and provide context: show an example, a likely fix, or a hint, not just what failed.
-- **Bound everything.** Anything that can grow, wait, or consume resources needs a deliberate limit. Examples: `LIMIT` queries; cap updates/deletes/queues; rate-limit actions. For wire data, bound bytes or cardinality and provide pagination, streaming, or chunking when valid data can exceed the limit. Isolate downstream failure with timeouts, circuit breakers, and bulkheads.
+- **Bound everything.** Anything that can grow, wait, or consume resources needs a deliberate limit. Examples: `LIMIT` queries; cap updates/deletes/queues; rate-limit actions. For wire data, bound bytes or cardinality and provide pagination, streaming, or chunking when valid data can exceed the limit. Isolate downstream failure with timeouts; use circuit breakers or bulkheads where needed to meet the required failure isolation.
 
 ## Module-level tactics
 
@@ -94,11 +94,11 @@ Make module connections small, direct, visible, and flexible (easy to substitute
   - ⭐ **Parse, don't validate.** Convert untrusted input to trusted *typed* values once at the boundary; the core never re-checks stable value invariants. Predicates over mutable state must be checked at the authoritative action or commit boundary. Prefer total functions + explicit errors over partial functions + exceptions.
   - **Programmatic, not semantic, interfaces.** What the compiler can't enforce gets misused—encode assumptions ("array must be sorted", "call within a transaction") as types/asserts/builders, not comments.
 - **Multi-status entities → explicit state machine.** Enumerate states *and* legal transitions so illegal moves can't be invoked—MISU for the moves, not just the states. The transition table is the spec.
-- **That boolean is probably something else.** Flips once on an event → store the timestamp (`deleted_at`, not `deleted`: keep *when*, not just *whether*); mutually-exclusive flags → one status enum; bare booleans only for short-lived local predicates, not persisted data.
+- **Choose state representations by the information required.** Store a timestamp when transition time matters (`deleted_at`), a history when past transitions matter, and one status enum for mutually exclusive states. A boolean fits when only the current truth value matters.
 - **Avoid boolean blindness.** A bare `bool` loses which proposition was true—prefer named enums/variants.
 - **Zero-one-infinity.** Avoid arbitrary small maxima; preserve exactly-one domain invariants and otherwise model zero or many, with operational bounds.
 - **Prefer meaningless IDs.** Synthetic opaque keys over fact-encoding IDs—encoded meaning eventually lies. Keep mutable attributes as separate fields; never overload the identifier.
-- **Decide symmetry on purpose.** For same-typed relations, ask if `F(x,y) ⇒ F(y,x)`. Symmetric many-to-many → join table, not array fields (silent violations). Antisymmetric predicates (invites) are fragile—enumerate simultaneous/duplicate/merge cases up front.
+- **Preserve relationship constraints.** For same-typed relations, establish whether reversing the relation preserves its meaning, is forbidden, or represents an independent relation. Choose representations and update rules that preserve the required direction, cardinality, and uniqueness under simultaneous, duplicate, or merged updates; symmetry alone does not dictate a storage structure.
 - **Prefer immutability.** `const`/`final`/frozen for values stable after construction; shared mutable state changes under other callers. Limit mutability to where you need it.
 - **Construct fully-formed objects.** A constructor returns a ready-to-use, valid object—no separate `init()` to forget. Provide one constructor per coherent input set, each funnelling to a single primary constructor that does the initialization.
 
@@ -121,7 +121,7 @@ Control flow is a tree of possible states; each condition prunes branches—prun
 - **Anti-if patterns:**
   - **Boolean params** (`create(true, false)` is opaque at the call site) → two named methods, or a named enum/variant.
   - **Type switches:** use exhaustive matching for closed variants; use polymorphism or dispatch for open ones.
-  - **Model absence explicitly.** Translate external nulls at boundaries; use `Option`/`Optional`, empty collections, or domain results only when their meanings fit.
+  - **Model absence explicitly.** Translate external nulls at boundaries; use `Option`/`Optional`, empty collections, or domain results only when their meanings fit. Do not collapse unknown, absent, inapplicable, redacted, or not-yet-computed values when callers need to distinguish them.
 - **Push *decision* ifs up; *data-validation* ifs down.** They only seem to conflict:
   - **Decision branches** ("which thing to do") → hoist to the caller: control flow in one place, dead branches exposed, inner functions do one unconditional thing.
   - **Data/error branches** (null/parse/status-code) → push down to where data enters, so callers don't re-implement checks.
@@ -152,12 +152,12 @@ Naming is lossy compression: you squeeze precise behavior into imprecise languag
 
 - ⭐ **Name by intent**—what a thing *is* or does, ideally *why* it's done, never *how*. `filename` not `file`; match a count's name to what it counts—`MAX_ATTEMPTS` and `MAX_RETRIES` differ by one.
 - **Respect established semantic contracts.** Use familiar terminology according to its meaning in the relevant ecosystem. Names must not imply ownership, lifetime, mutation, or ordering guarantees the type does not provide.
-- ⭐ **Use the domain's ubiquitous language.** One agreed term per concept, used identically in code, schema, UI, docs, and conversation—mirror the word domain experts actually say. No programmer-coined synonyms or aliases (if the business says "policy," don't model it as `agreement`); when the domain term shifts, rename everywhere.
+- ⭐ **Use the domain's ubiquitous language.** Within a context sharing the same meaning, use one agreed term per concept in code, schema, UI, docs, and conversation—mirror the word domain experts actually say. Avoid programmer-coined synonyms; when the domain term shifts, rename consistently within that context.
 - **A good name has clear boundaries**—you can say what it *excludes*. Stress-test edges: is a draft a `post`? a soft-deleted one? "What if there's more than one?"
 
 ### Consistency
 
-- **Consistency across boundaries beats local cleverness.** Same concept, same name up and down the stack—don't translate at boundaries (`street_name` stays `street_name`). Minimize the "name stack".
+- **Consistency follows meaning.** Use consistent names across boundaries where meaning is shared (`street_name` stays `street_name`). Where contexts use different meanings, keep the distinction explicit and translate at their boundary.
 - **Related operations get parallel names; opposites complementary ones.** `add`/`remove`, `encrypt`/`decrypt`, `open`/`close`.
 
 ### Form

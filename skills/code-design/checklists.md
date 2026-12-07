@@ -106,7 +106,9 @@ For a function, method, class, or subsystem before merging or releasing.
 Use for code that owns mutable state, changes it in multiple steps, or may retry side effects.
 
 - When the same mutable fact exists in multiple places, is its authority defined within each consistency boundary, with every writer and synchronization path explicit?
+- When authoritative data changes, are derived values invalidated or recomputed within the allowed staleness?
 - For a multi-step state change, are the invariant and commit points explicit, and does failure after each commit leave valid or recoverable state?
+- If cancellation arrives after effects begin, are committed effects and the operation's outcome handled explicitly? Cancellation does not imply rollback.
 - If an operation may repeat after an unknown outcome, is automatic retry prohibited or made idempotent with a stable idempotency key and atomic deduplication whose record lasts for the full retry window?
 
 ## Primitive data types
