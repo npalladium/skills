@@ -1,5 +1,7 @@
 # Vocabulary
 
+This vocabulary makes writing consistent and easier for me to parse (and, hopefully, for others too); software engineering and everyday language overload many terms.
+
 Each entry says what the term means here, and—for the often-confused ones—what its avoided substitutes should mean instead, so they're available when the topic genuinely calls for them.
 
 **Module**—Anything with an interface and an implementation. Scale-agnostic on purpose: a function, class, package, or tier-spanning slice are all modules.
