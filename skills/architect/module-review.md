@@ -17,11 +17,11 @@ Use before construction for class/module-level design. This overlaps `code-desig
 
 **Design goals:**
 - Does the design address issues identified and deferred at the architectural level?
-- Is the design stratified into layers?
+- Does each layer have a clear purpose? Are responsibilities clearly divided between layers?
 - Are you satisfied with how the program decomposes into subsystems, packages, and classes?
 - Are you satisfied with how classes decompose into routines?
 - Are classes designed for minimal interaction with each other?
-- Are classes and subsystems reusable in other systems?
+- Where reuse is required, are classes and subsystems reusable in other systems?
 - Will the program be easy to maintain?
 - Is the design lean—every part strictly necessary?
 - Does it use standard techniques and avoid exotic, hard-to-understand elements?
