@@ -21,7 +21,6 @@ Use when reviewing system architecture or an architecture document. Apply questi
 - Is a coherent error-handling strategy provided?
 - Does the relevant [fault model](fault-model.md) specify assumptions, guarantees, and recovery bounds?
 - Has technical feasibility of all parts been established?
-- Is an approach to overengineering specified?
 - Are necessary buy-vs.-build decisions included?
 - Does it describe how reused code will be made to conform to the other architectural objectives?
 - Is the architecture designed to accommodate likely changes?
@@ -31,4 +30,3 @@ Use when reviewing system architecture or an architecture document. Apply questi
 - Is any part over- or under-architected, and are expectations set explicitly?
 - Does the whole hang together conceptually?
 - Which mechanisms lack a concrete justification?
-- Would you, as the programmer who implements it, be comfortable with this architecture?

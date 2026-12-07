@@ -1,10 +1,6 @@
 # Diagram Selection
 
-Use when choosing a notation for architecture or requirements information.
-
-## Pick the right diagram for the information
-
-Match the modeling technique to what you're trying to convey. Each kind of information has a notation that shows it most cheaply; reaching for the wrong one buries the point.
+Choose the notation that communicates the relevant information most directly.
 
 - **System external interfaces** → context diagram (C4 system-context), use case diagram, ecosystem map.
 - **System decomposition** → C4 container/component diagram.

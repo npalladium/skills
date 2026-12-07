@@ -2,7 +2,7 @@
 
 This vocabulary makes writing consistent and easier for me to parse (and, hopefully, for others too); software engineering and everyday language overload many terms.
 
-Each entry says what the term means here, and—for the often-confused ones—what its avoided substitutes should mean instead, so they're available when the topic genuinely calls for them.
+Use these meanings consistently; distinguish the commonly confused terms below.
 
 **Module**—Anything with an interface and an implementation. Scale-agnostic on purpose: a function, class, package, or tier-spanning slice are all modules.
 - *service* → reserve for a process running over a network (an HTTP service, a systemd service). A class isn't a "service" just because it does work.
@@ -42,15 +42,7 @@ A parameterless call can hide state and ordering dependencies; explicit inputs c
 - *Degree*—how many parts are coupled (fewer is better).
 - *Locality*—how close the coupled parts are (closer is more tolerable).
 
-Use connascence to make coupling discussions specific and measurable rather than vague.
-
-## Relationships
-
-A **Module** has an **Interface**. An **Interface** promises **Invariants** the **Implementation** must preserve. **Depth** is a property of a **Module**, measured against its **Interface**. A **Seam** is where the **Interface** lives. An **Adapter** sits at a **Seam** and satisfies the **Interface**. **Depth** produces **Leverage** for callers and **Locality** for maintainers.
-
 ## Named patterns
-
-Reach for these by name; each lands in the core terms above.
 
 **Service Layer**—a use-case-oriented interface over a Domain Model: a deep module whose seam owns the app's transaction/security policy.
 - *Add when* multiple presentations or external clients share the domain, or transactions/security/messaging cross-cut.
@@ -71,5 +63,3 @@ Reach for these by name; each lands in the core terms above.
 ## Framings to reject
 
 - **Depth as ratio of implementation-lines to interface-lines**: rewards padding the implementation. Use depth-as-leverage.
-- **"Interface" as the TypeScript `interface` keyword or a class's public methods**: too narrow. Interface here includes every fact a caller must know.
-- **"Boundary"** as a synonym for seam or interface: name the kind of boundary instead.
