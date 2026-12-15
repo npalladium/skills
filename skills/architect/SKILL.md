@@ -15,7 +15,7 @@ Load only relevant files or sections.
 | Specify fault assumptions and recovery guarantees | [fault-model.md](fault-model.md) |
 | Specify threats and security guarantees | [threat-model.md](threat-model.md) |
 | Define terms or compare named patterns | [vocabulary.md](vocabulary.md) |
-| Calibrate requirement detail or frame vision and scope | [requirements.md](requirements.md) |
+| Write or review requirements, calibrate detail, or frame vision and scope | [requirements.md](requirements.md) |
 | Choose a diagram | [diagrams.md](diagrams.md) |
 | Review system architecture or an architecture document | [architecture-review.md](architecture-review.md) |
 | Review class/module design before construction | [module-review.md](module-review.md) |

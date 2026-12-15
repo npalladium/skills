@@ -1,5 +1,14 @@
 # How to Document Architecture
 
+## Precision
+
+Apply across architecture documents:
+
+- Identify the component responsible for consequential behavior, the relevant system layer, its trigger, and the observable outcome.
+- Distinguish attributed reports, verified current behavior, inferred mechanisms, and intended behavior. Scope claims to their evidence; a recommendation may lead without presenting judgment as fact.
+- Support comparative judgments with evidence appropriate to the decision. For caller-burden tradeoffs, compare concrete tasks or flows: what callers must know, store, coordinate, or recover in each alternative. Distinguish measured results from expected consequences. Analogies can explain a correspondence, not establish a guarantee.
+- Keep technical names consistent and distinct entities separately named. Prefer clarity and task-relevant completeness over brevity; preserve necessary conditions, uncertainty, and justified absolutes.
+
 ## arch.md
 
 Analyze the code first. Document stable invariants, module responsibilities, seams, and consequential decisions; omit facts easily derived from code. Write for someone who knows the domain but not this codebase.

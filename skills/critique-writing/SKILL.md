@@ -40,17 +40,19 @@ Check information dependencies without forcing every genre into textbook order.
 Apply selectively — focus on high-impact issues, not line edits.
 
 - **Filler.** Sentences that don't advance the argument. "It's worth noting that..." — then just note it.
-- **Hedging.** Does uncertainty match the evidence? Cut evasive padding, not warranted qualification; never strengthen certainty or causality merely for force.
+- **Hedging.** Does uncertainty match the evidence? Cut evasive padding, not warranted qualification; never strengthen certainty or causality merely for force. Preserve justified absolutes in requirements and invariants.
 - **Ungrounded abstraction.** "Improves performance" — by how much? For whom?
 - **Unwarranted jargon.** Terms the audience may not share. Define or simplify.
-- **Hidden actor.** Is it clear who makes a decision or performs an action? Active wording can also conceal responsibility by making an abstraction appear to choose. Keep ordinary expressions such as "the evidence supports" or "the standard requires".
+- **Actors and responsibility.** Does wording identify who or what acts at the relevant system layer? "The process restarts itself" can conceal a supervisor's responsibility. Flag changed or obscured meaning, not passive voice itself. Active wording can also conceal responsibility by making an abstraction appear to choose. Keep ordinary expressions such as "the evidence supports" or "the standard requires".
 
 ### 5. Technical checks
 
 Apply when the piece makes technical claims or gives instructions.
 
 - **Code/prose disagreements.** Establish whether the prose is a normative contract, current description, or historical account before deciding which side needs correction.
-- **Genre-specific evidence.** In incident accounts, distinguish observations, inferred mechanisms, and later recommendations; don't demand a replayable tutorial. In design/taxonomy essays, check examples against the stated definitions. In tutorials, assess whether readers can complete the promised task.
+- **Terminological stability.** Keep technical names consistent rather than varying them for elegance; don't collapse distinct entities into one label.
+- **Requirements.** When reviewing a specification, can each obligation be assessed independently under stated conditions, with clear pass/fail criteria? Separate obligations from goals, rationale, and assumptions. Flag unjustified implementation constraints, conflicting obligations, or unresolved values presented as settled; follow the project's modal-word conventions.
+- **Genre-specific evidence.** In incident accounts, distinguish attributed reports, direct observations, inferred mechanisms, and later recommendations; don't demand a replayable tutorial. A reported failed submission doesn't establish server rejection. In design/taxonomy essays, check examples against the stated definitions. In tutorials, assess whether readers can complete the promised task.
 - **Reproducibility.** Are prerequisites, steps, expected results, and necessary failure/recovery paths sufficient for the reader's task? Check written instruction order, not just recoverable intent: applicability conditions and warnings must precede the actions they govern. Don't request details the supplied context says are covered elsewhere.
 - **Currency and verification.** Check relevant versions, APIs, flags, and sources when available. Explicitly mark central factual claims you cannot verify; missing support doesn't prove them false. Never claim execution, reproduction, or fact-checking not performed.
 
@@ -64,6 +66,7 @@ Apply when the piece makes technical claims or gives instructions.
   - **Case and parallelism.** Compare equivalent headings/list items for capitalization and grammatical form. Distinguish typographic from grammatical case; flag pronoun-case errors when confusing or when copyediting is requested. Preserve names, quotations, code, and intentional hierarchies.
   - **Context before correction.** Separate quoted/attributed voices from the author's. Recommend the smallest local adjustment, not uniform person, tense, or mood throughout.
 - **Argument and evidence.** Does the conclusion follow from supported premises? Check consequential assumptions, alternative explanations, generalizations, and consistent definitions across body and notes. Distinguish rhetorical rules of thumb or comic hyperbole from measured claims. Missing support isn't disproof; label what cannot be assessed.
+- **Analogies.** Check the correspondence doing explanatory work and any consequential limits. Preserve useful analogies, but don't let them substitute for evidence or establish technical guarantees.
 - **Opening and closing.** Does the opening orient or engage, and does the closing fulfill the piece's purpose? Don't require an argumentative thesis or punchy ending in every genre.
 
 ## Output format
@@ -80,9 +83,12 @@ Scale to the piece and the findings, not a template. For sound short text, brief
 
 Read `references/style-guide.md` in this skill's directory for the author's preferences. It is loose guidance for blogs and essays, not a universal standard; apply only relevant preferences and explain consequential deviations rather than enforcing them mechanically.
 
+Source attribution: [references.md](references.md).
+
 ## Constraints
 
 - Don't rewrite unless explicitly asked; suggestions must preserve the author's meaning, voice, and technical semantics.
+- Prefer clarity and task-relevant completeness over brevity; don't remove conditions, actors, or uncertainty to shorten the prose.
 - When revising, preserve direct quotations unless their alteration is explicitly authorized. Keep citations attached to the claims they support. After cuts or moves, reread the surrounding paragraphs for broken transitions or references.
 - Don't praise generically or use praise to cushion criticism; identify what works and should survive revision.
 - Don't nitpick grammar/spelling unless it causes ambiguity or the user requests copyediting.
