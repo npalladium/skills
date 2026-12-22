@@ -165,7 +165,11 @@ Naming is lossy compression: you squeeze precise behavior into imprecise languag
 - **Descriptiveness by blast radius.** Cheap-to-rename internals (vars, functions) → descriptive; hard-to-change external names (services, products) → distinctive/memorable is fine. A name growing long is a split smell.
 - **Greppability is a real metric.** Never build identifiers dynamically (`obj["set"+name]`, `method_missing`)—write the literal so grep finds every use; un-findable refs get assumed dead and break on edit. Dynamic *declaration* sometimes OK; dynamic *invocation* almost never.
 - **Encode role and units.** Role: `sourcePort`, `retryCount`. Units: `timeoutMs`, `distanceMeters`.
-- **Name booleans positively.** `is`/`has` prefixes; `found`, not `notFound` (`if (!notFound)` is unreadable).
+- **Name Boolean predicates by what `true` means.** Prefer positive names (`found`, not `notFound`). Adapt casing to the language.
+  - `is_*`—property, classification, or state; `has_*`—possession, existence, or association.
+  - `can_*`—possibility or capability; `may_*`—permission. Follow established usage where the codebase uses `can_*` for permission.
+  - `should_*`—recommendation; `shall_*`—specification requirement; `must_*`—external obligation or unavoidable constraint.
+  - Prefer precise verbs (`supports`, `requires`, `allows`, `was`, `will`, `would`, `ensures`) over mechanically applying prefixes.
 - **Noun-first for variants** (`ButtonPrimary`, not `PrimaryButton`) so related items cluster alphabetically.
 - **Generic buckets, precisely.** `utils`/`common` are fine for domain-agnostic code (http/date/string wrappers); they're low-cohesion magnets only once *domain* logic lands there. `helpers` = codebase-specific orphans; growth signals a missing home.
 

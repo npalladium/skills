@@ -12,3 +12,5 @@ Keep most guidance practical and specific, with room for philosophy that helps j
 - **Filler:** remove what neither guides a decision nor prompts a useful check.
 
 Trim repeated explanations before repeated safeguards.
+
+Never link to or mention a references file in `SKILL.md`.
